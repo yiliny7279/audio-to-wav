@@ -1,4 +1,4 @@
-# 本地音频增量转换
+# 本地音频转换
 
 单文件 Python 脚本，将 MP3、NCM、FLAC、M4A 等常见音频转换为 WAV。
 不调用大模型，不上传音频。当前支持 macOS / Linux（使用 POSIX 文件锁），Windows 原生暂不支持。
