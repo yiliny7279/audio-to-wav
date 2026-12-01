@@ -12,15 +12,20 @@ import tempfile
 
 def default_directories(home):
     """兼容真实存在的英文/中文目录；不扫描不存在的候选目录。"""
-    candidates = [home / name / '网易云音乐' for name in ('Music', '音乐')]
-    sources = list(dict.fromkeys(p.resolve() for p in candidates if p.is_dir()))
+    candidates = [home / name / service
+                  for name in ('Music', 'music', '音乐')
+                  for service in ('网易云音乐', 'QQ音乐')]
+    sources = []
+    for path in candidates:
+        if path.is_dir() and not any(path.samefile(existing) for existing in sources):
+            sources.append(path.resolve())
     sources = sources or [candidates[0]]
     return sources, sources[0].parent / 'WAV'
 
 
 # 可在此手动增加目录；也可直接在命令行传入任意路径。
 MP3_DIRECTORIES, WAV_DIRECTORY = default_directories(Path.home())
-# MP3_DIRECTORIES.append(Path.home() / 'Music' / 'QQ音乐')
+# MP3_DIRECTORIES.append(Path('/Volumes/移动硬盘/我的歌曲'))
 AUDIO_EXTENSIONS = {'.mp3', '.ncm', '.flac', '.wav', '.m4a', '.aac', '.ogg',
                     '.opus', '.aif', '.aiff', '.alac', '.ape', '.wma', '.wv'}
 
